@@ -1,9 +1,10 @@
 "use client";
 
+import { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 
-export default function ResultPage() {
+function ResultContent() {
   const searchParams = useSearchParams();
   const score = searchParams.get("score");
 
@@ -20,5 +21,13 @@ export default function ResultPage() {
         Retry Quiz
       </Link>
     </div>
+  );
+}
+
+export default function ResultPage() {
+  return (
+    <Suspense fallback={<p className="text-white text-xl">Loading...</p>}>
+      <ResultContent />
+    </Suspense>
   );
 }
